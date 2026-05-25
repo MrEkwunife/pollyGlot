@@ -5,3 +5,53 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.6rem;
+  font-family: "Poppins", sans-serif;
+}
+
+img {
+  width: 100%;
+}
+
+p {
+  line-height: 150%;
+}
+
+/* =========================== 
+HEADER
+ =============================*/
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("../../public/worldmap.png");
+  background-repeat: no-repeat;
+  background-position: 30% 75%;
+  background-size: cover;
+  color: #fff;
+  gap: 1.5rem;
+  padding: 6.5rem 4.2rem 6.5rem 4.2rem;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-text--main {
+  font-size: 4.3rem;
+  color: #32cd32;
+  font-family: "Big Shoulders", sans-serif;
+}
+
+.header-text--sub {
+  font-size: 1.2rem;
+  font-weight: 600;
+}

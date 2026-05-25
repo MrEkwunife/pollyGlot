@@ -36,13 +36,19 @@ HEADER
   background-position: 30% 75%;
   background-size: cover;
   color: #fff;
-  gap: 1.5rem;
+  gap: 2rem;
   padding: 6.5rem 4.2rem 6.5rem 4.2rem;
+}
+
+.header-img-container {
+  flex-basis: 20rem;
+  flex-grow: 0;
 }
 
 .header-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .header-text--main {

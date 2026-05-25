@@ -17,7 +17,7 @@
     <header class="header">
       <div class="header-img-container">
         <img
-          src="./public/parrot.png"
+          src="./parrot.png"
           alt="A flying parrot with stars around her"
           class="header-img"
         />
@@ -27,6 +27,57 @@
         <span class="header-text--sub">Perfect Translation Everytime</span>
       </h1>
     </header>
+
+    <main class="main">
+      <div class="main-container">
+        <div class="messages">
+          <p class="msg msg-ai">
+            Select the language you me to translate into, type your text and hit
+            send!
+          </p>
+        </div>
+
+        <form class="main-form">
+          <div class="input-wrap">
+            <label for="prompt" class="sr-only prompt-label"
+              >What word/sentence do you want to translate?</label
+            >
+            <input type="text" name="prompt" id="prompt" />
+          </div>
+          <div class="countries-radio">
+            <label for="france">
+              <img src="/fr-flag.png" alt="flag of France" />
+            </label>
+            <input
+              type="radio"
+              name="country"
+              id="france"
+              class="hidden-radio"
+            />
+
+            <label for="spain">
+              <img src="/sp-flag.png" alt="flag of Spain" />
+            </label>
+            <input
+              type="radio"
+              name="country"
+              id="spain"
+              class="hidden-radio"
+            />
+
+            <label for="Japan">
+              <img src="/jpn-flag.png" alt="flag of Japan" />
+            </label>
+            <input
+              type="radio"
+              name="country"
+              id="Japan"
+              class="hidden-radio"
+            />
+          </div>
+        </form>
+      </div>
+    </main>
     <script type="module" src="/src/client/main.ts"></script>
   </body>
 </html>

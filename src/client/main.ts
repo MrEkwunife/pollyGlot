@@ -17,7 +17,24 @@ function addMessage(text: string, isAI: boolean) {
   console.log(messagesContainer);
 }
 
-form.addEventListener("submit", (event) => {
+async function displayAIResponse(text: string, language: string) {
+  try {
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: text,
+        language: language,
+      }),
+    });
+    const data = await response.json();
+    addMessage(data.translation, true);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const formDataObject = Object.fromEntries(new FormData(form));
 
@@ -29,4 +46,6 @@ form.addEventListener("submit", (event) => {
   addMessage(prompt, false);
   promptInputEl.value = "";
   promptInputEl.disabled = true;
+  await displayAIResponse(prompt, country);
+  promptInputEl.disabled = false;
 });

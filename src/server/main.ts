@@ -7,6 +7,7 @@ import { ChatCompletionMessageParam } from "openai/resources/chat";
 import { checkEnvironment } from "./utils";
 
 const app = express();
+app.use(express.json());
 checkEnvironment();
 const openai = new OpenAI({
   baseURL: process.env.AI_URL,
@@ -35,12 +36,12 @@ app.get("/hello", (_, res) => {
 });
 
 app.post("/api/translate", async (req, res) => {
-  const { text, country } = req.body;
+  const { text, language } = req.body;
 
   try {
     messages.push({
       role: "user",
-      content: `Translate this to ${country}: ${text}`,
+      content: `Translate this to ${language}: ${text}`,
     });
 
     const response = await openai.chat.completions.create({

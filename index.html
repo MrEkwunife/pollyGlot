@@ -43,7 +43,7 @@
               >What word/sentence do you want to translate?</label
             >
             <input type="text" name="prompt" id="prompt-input" />
-            <button class="send-btn">
+            <button class="send-btn" type="submit">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                 <!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
                 <path
@@ -57,7 +57,9 @@
               type="radio"
               name="country"
               id="france"
+              value="french"
               class="hidden-radio radio"
+              checked
             />
             <label for="france">
               <img src="/fr-flag.png" alt="flag of France" />
@@ -67,6 +69,7 @@
               type="radio"
               name="country"
               id="spain"
+              value="spanish"
               class="hidden-radio radio"
             />
             <label for="spain">
@@ -77,6 +80,7 @@
               type="radio"
               name="country"
               id="Japan"
+              value="japanese"
               class="hidden-radio radio"
             />
             <label for="Japan">

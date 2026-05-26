@@ -1,6 +1,9 @@
 import "./style.css";
 
 const messagesContainer = document.querySelector(".messages")!;
+const form = document.querySelector("form")!;
+const promptInputEl =
+  document.querySelector<HTMLInputElement>("#prompt-input")!;
 
 function addMessage(text: string, isAI: boolean) {
   const messageEl = document.createElement("p");
@@ -13,3 +16,17 @@ function addMessage(text: string, isAI: boolean) {
   messagesContainer.scrollTop = messagesContainer.scrollHeight;
   console.log(messagesContainer);
 }
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formDataObject = Object.fromEntries(new FormData(form));
+
+  const prompt = String(formDataObject?.prompt || "").trim();
+  const country = String(formDataObject?.country);
+  if (prompt.length <= 0) {
+    return;
+  }
+  addMessage(prompt, false);
+  promptInputEl.value = "";
+  promptInputEl.disabled = true;
+});
